@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+/* Tailwind utilities are generated at runtime by the Play CDN (index.html),
+   which reads the agx palette from these CSS variables. */
 
 /* ---- AGX theme tokens as CSS variables (RGB triplets) so Tailwind opacity
    modifiers work in both themes. Brand blue is constant across themes. ---- */
