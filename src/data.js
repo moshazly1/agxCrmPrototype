@@ -248,9 +248,9 @@ export const owners = [
 
 // ---- Developer Companies (builders / suppliers of projects) ----
 export const devCompanies = [
-  { id: "DC-001", name: "مقاولات النيل", contact: "م/ طارق عبده", phone: "01099887766", projectsCount: 2, deliveryRate: 92, status: "on_time", notes: "مكتملة العقود والمواصفات" },
-  { id: "DC-002", name: "أوراكل للتطوير", contact: "م/ سامح النجار", phone: "01122334455", projectsCount: 1, deliveryRate: 78, status: "delayed", notes: "تأخر في تسليم الطوابر العليا - 45 يوم" },
-  { id: "DC-003", name: "شركة الدلتا للإنشاءات", contact: "م/ وليد سرى", phone: "01244556677", projectsCount: 1, deliveryRate: 100, status: "on_time", notes: "سجل تسليم ممتاز" },
+  { id: "DC-001", name: "مقاولات النيل", owner: "أ/ محمود النيل", admin: "م/ طارق عبده", phone: "01099887766", location: "القاهرة - التجمع", docs: "مكتملة", channels: ["فيسبوك", "مكالمات"], projectsCount: 2, deliveryRate: 92, status: "on_time", notes: "سجل تسليم ممتاز" },
+  { id: "DC-002", name: "أوراكل للتطوير", owner: "أ/ إبراهيم فوزي", admin: "م/ سامح النجار", phone: "01122334455", location: "الجيزة - زايد", docs: "ناقصة (رخصة)", channels: ["واتساب", "توصيات"], projectsCount: 1, deliveryRate: 78, status: "delayed", notes: "تأخر في تسليم 45 يوم" },
+  { id: "DC-003", name: "شركة الدلتا للإنشاءات", owner: "أ/ سعيد المنصوري", admin: "م/ وليد سرى", phone: "01244556677", location: "المنصورة", docs: "مكتملة", channels: ["موقع", "فيسبوك"], projectsCount: 1, deliveryRate: 100, status: "on_time", notes: "ملتزمة جداً" },
 ];
 
 // ---- System users (login accounts with roles) ----
