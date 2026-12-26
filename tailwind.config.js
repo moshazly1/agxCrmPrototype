@@ -1,22 +1,25 @@
 /** @type {import('tailwindcss').Config} */
+// AGX palette is wired to CSS variables (see src/index.css) so light/dark themes
+// swap at runtime while Tailwind opacity modifiers (bg-agx-blue/15) keep working.
 export default {
-  content: [
-    "C:/Users/elsha/AppData/Local/Claude-3p/scratch-workspaces/35c143a3-8242-43f2-b414-0f88d4a88b98/00000000-0000-4000-8000-000000000001/scratch-2026-12-24-5dbe00/crm-prototype/index.html",
-    "C:/Users/elsha/AppData/Local/Claude-3p/scratch-workspaces/35c143a3-8242-43f2-b414-0f88d4a88b98/00000000-0000-4000-8000-000000000001/scratch-2026-12-24-5dbe00/crm-prototype/src/**/*.{js,jsx}",
-  ],
+  content: ['./index.html', './src/**/*.{js,jsx}'],
   theme: {
     extend: {
+      fontFamily: { cairo: ['Cairo', 'sans-serif'] },
       colors: {
         agx: {
-          darkest: "#000c18",
-          dark: "#0c1824",
-          card: "#122033",
-          border: "#1e3048",
-          blue: "#0054a8",
-          bright: "#0c78cc",
-          silver: "#c0c0c0",
-          light: "#e8ecf2",
-        }
+          darkest: 'rgb(var(--agx-darkest) / <alpha-value>)',
+          dark: 'rgb(var(--agx-dark) / <alpha-value>)',
+          card: 'rgb(var(--agx-card) / <alpha-value>)',
+          border: 'rgb(var(--agx-border) / <alpha-value>)',
+          blue: 'rgb(var(--agx-blue) / <alpha-value>)',
+          bright: 'rgb(var(--agx-bright) / <alpha-value>)',
+          silver: 'rgb(var(--agx-silver) / <alpha-value>)',
+          light: 'rgb(var(--agx-light) / <alpha-value>)',
+          fg: 'rgb(var(--agx-fg) / <alpha-value>)',
+          sub: 'rgb(var(--agx-sub) / <alpha-value>)',
+          onbrand: '#ffffff',
+        },
       },
     },
   },

@@ -6,33 +6,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      // AGX brand palette as CSS variables (RGB triplets) so themes can swap while
-      // Tailwind opacity modifiers (e.g. bg-agx-blue/15) keep working via `rgb(var(--x) / <alpha>)`.
-      tailwind.config = {
-        theme: {
-          extend: {
-            fontFamily: { cairo: ['Cairo', 'sans-serif'] },
-            colors: {
-              agx: {
-                darkest: 'rgb(var(--agx-darkest) / <alpha-value>)',
-                dark: 'rgb(var(--agx-dark) / <alpha-value>)',
-                card: 'rgb(var(--agx-card) / <alpha-value>)',
-                border: 'rgb(var(--agx-border) / <alpha-value>)',
-                blue: 'rgb(var(--agx-blue) / <alpha-value>)',
-                bright: 'rgb(var(--agx-bright) / <alpha-value>)',
-                silver: 'rgb(var(--agx-silver) / <alpha-value>)',
-                light: 'rgb(var(--agx-light) / <alpha-value>)',
-                fg: 'rgb(var(--agx-fg) / <alpha-value>)',        // primary surface text (themed)
-                sub: 'rgb(var(--agx-sub) / <alpha-value>)',      // secondary surface text (themed)
-                onbrand: '#ffffff',                              // text on blue/gradient — always white
-              }
-            },
-          },
-        },
-      };
-    </script>
     <script>
       // apply saved theme before paint to avoid flash
       (function () {

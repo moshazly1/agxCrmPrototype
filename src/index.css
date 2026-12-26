@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 /* ---- AGX theme tokens as CSS variables (RGB triplets) so Tailwind opacity
    modifiers work in both themes. Brand blue is constant across themes. ---- */
 :root,

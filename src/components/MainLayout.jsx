@@ -191,21 +191,21 @@ const MainLayout = ({ children }) => {
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-h-screen bg-agx-darkest lg:ms-72 w-full">
-        <header className="h-20 bg-agx-dark/70 backdrop-blur-md border-b border-agx-border px-4 lg:px-8 flex items-center justify-between sticky top-0 z-30">
-          <div className="flex items-center gap-3">
-            <button className="lg:hidden p-2 text-agx-fg bg-agx-card rounded-xl border border-agx-border" onClick={() => setMobileOpen(true)}>
+        <header className="h-16 lg:h-20 bg-agx-dark/70 backdrop-blur-md border-b border-agx-border px-3 sm:px-4 lg:px-8 flex items-center justify-between gap-3 min-w-0 sticky top-0 z-30">
+          <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+            <button className="lg:hidden p-2 text-agx-fg bg-agx-card rounded-xl border border-agx-border shrink-0" onClick={() => setMobileOpen(true)}>
               <FiMenu className="w-5 h-5" />
             </button>
-            <h1 className="text-lg lg:text-xl font-bold text-agx-fg truncate max-w-[180px] sm:max-w-xs">{t(current?.i18n) || t('dashboard')}</h1>
-            <span className="px-3 py-1 bg-agx-blue/20 text-agx-bright text-xs font-semibold rounded-full border border-agx-blue/30 hidden sm:inline-block">
+            <h1 className="text-lg lg:text-xl font-bold text-agx-fg truncate min-w-0">{t(current?.i18n) || t('dashboard')}</h1>
+            <span className="px-3 py-1 bg-agx-blue/20 text-agx-bright text-xs font-semibold rounded-full border border-agx-blue/30 hidden xl:inline-block whitespace-nowrap shrink-0">
               {t('company')}
             </span>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
-              className="flex items-center gap-1.5 px-3 py-2 bg-agx-card border border-agx-border rounded-xl text-agx-sub hover:text-agx-fg hover:bg-agx-border transition text-xs font-bold"
+              className="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 bg-agx-card border border-agx-border rounded-xl text-agx-sub hover:text-agx-fg hover:bg-agx-border transition text-xs font-bold"
               title={t('language')}
             >
               <FiGlobe className="w-4 h-4" />
@@ -221,7 +221,7 @@ const MainLayout = ({ children }) => {
             <select
               value={role}
               onChange={(e) => setRole(e.target.value)}
-              className="px-2 py-2 bg-agx-card border border-agx-border rounded-xl text-xs text-agx-fg focus:outline-none focus:border-agx-bright transition font-bold max-w-[110px] sm:max-w-[140px]"
+              className="px-2 py-2 bg-agx-card border border-agx-border rounded-xl text-xs text-agx-fg focus:outline-none focus:border-agx-bright transition font-bold max-w-[110px] sm:max-w-[150px]"
             >
               {Object.keys(ROLE_LABELS[lang]).map((r) => (
                 <option key={r} value={r}>{ROLE_LABELS[lang][r]}</option>
