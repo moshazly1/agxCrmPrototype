@@ -1,0 +1,70 @@
+/* ---- AGX theme tokens as CSS variables (RGB triplets) so Tailwind opacity
+   modifiers work in both themes. Brand blue is constant across themes. ---- */
+:root,
+[data-theme="dark"] {
+  --agx-darkest: 0 12 24;      /* #000c18 */
+  --agx-dark: 12 24 36;        /* #0c1824 */
+  --agx-card: 18 32 51;        /* #122033 */
+  --agx-border: 30 48 72;      /* #1e3048 */
+  --agx-blue: 0 84 168;        /* #0054a8 */
+  --agx-bright: 12 120 204;    /* #0c78cc */
+  --agx-silver: 192 192 192;
+  --agx-light: 232 236 242;    /* #e8ecf2 */
+  --agx-fg: 255 255 255;       /* primary surface text */
+  --agx-sub: 192 192 192;      /* secondary surface text */
+  --agx-surface: #000c18;      /* page bg */
+}
+
+[data-theme="light"] {
+  --agx-darkest: 241 245 249;  /* page bg (soft gray) */
+  --agx-dark: 248 250 252;     /* sidebar / header */
+  --agx-card: 255 255 255;     /* cards */
+  --agx-border: 226 232 240;   /* #e2e8f0 */
+  --agx-blue: 0 84 168;
+  --agx-bright: 12 120 204;
+  --agx-silver: 71 85 105;
+  --agx-light: 15 23 42;      /* near-black */
+  --agx-fg: 15 23 42;         /* primary surface text */
+  --agx-sub: 100 116 139;     /* slate-500 secondary */
+  --agx-surface: #f1f5f9;
+}
+
+body {
+  background-color: var(--agx-surface);
+  color: rgb(var(--agx-sub));
+  font-family: 'Cairo', sans-serif;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* ---- Light-mode text re-theming ----
+   Surfaces flip to white in light mode, so the many `text-white` / `text-agx-silver`
+   usages must follow the theme. We override them per theme. Elements that sit on the
+   blue gradient (tiles, primary buttons, avatars) use `text-agx-onbrand` and stay white. */
+[data-theme="light"] .text-white { color: rgb(var(--agx-fg)); }
+[data-theme="light"] .text-agx-silver { color: rgb(var(--agx-sub)); }
+[data-theme="light"] .text-agx-silver\/50, [data-theme="light"] .text-agx-silver\/60,
+[data-theme="light"] .text-agx-silver\/70 { color: rgb(var(--agx-sub)); }
+/* brand-on-anything stays white in BOTH themes */
+.text-agx-onbrand { color: #ffffff; }
+
+/* brand tiles keep white text in both themes */
+:root, [data-theme="dark"], [data-theme="light"] {
+  --agx-onbrand: 255 255 255;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-fade-in { animation: fadeIn 0.4s ease-out; }
+.animate-modal-in { animation: modalIn 0.2s ease-out; }
+
+/* scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgb(var(--agx-dark)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--agx-border)); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--agx-bright)); }
